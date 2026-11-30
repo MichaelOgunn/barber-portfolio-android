@@ -24,6 +24,7 @@ class CutAdapter (
         private val dateText: TextView = itemView.findViewById(R.id.dateText)
         private val  dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
         private val cutImage : ImageView = itemView.findViewById(R.id.cutImage)
+        private val cutLocationText: TextView = itemView.findViewById(R.id.cutLocationText)
 
         //        val editButton: TextView = itemView.findViewById(R.id.editButton)
 //        val deleteButton: TextView = itemView.findViewById(R.id.deleteButton)
@@ -38,6 +39,14 @@ class CutAdapter (
                 cutImage.setImageURI(imageUri)
             } else {
                 cutImage.setImageResource(android.R.drawable.ic_menu_gallery)
+            }
+            val lat = cut.latitude
+            val lon = cut.longitude
+            if (lat != null && lon != null) {
+                cutLocationText.text = "Location: %.4f, %.4f".format(lat, lon)
+                cutLocationText.visibility = View.VISIBLE
+            } else {
+                cutLocationText.visibility = View.GONE
             }
         }
     }
