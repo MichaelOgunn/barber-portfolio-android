@@ -1,7 +1,18 @@
 package org.setu.barberportfolio
 
-import org.setu.barberportfolio.models.CutMemStore
+import android.content.Context
+import org.setu.barberportfolio.models.CutJSONStore
+import org.setu.barberportfolio.models.CutStore
+import java.io.File
 
 object AppData {
-    val cutStyle = CutMemStore()
+
+    lateinit var cutStyle: CutStore
+        private set
+
+    fun initialize(context: Context) {
+        if (::cutStyle.isInitialized) return
+        val file = File(context.filesDir, "cuts.json")
+        cutStyle = CutJSONStore(file)
+    }
 }
