@@ -44,5 +44,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation(libs.timber)
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    implementation("com.google.code.gson:gson:2.13.2")
 
 }
