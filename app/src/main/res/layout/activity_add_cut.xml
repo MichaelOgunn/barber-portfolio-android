@@ -33,6 +33,13 @@
             android:hint="Notes"
             android:inputType="text"
             android:minHeight="48dp" />
+        <Button
+            android:id="@+id/dateButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="Pick date" />
+
         <ImageView
             android:id="@+id/imageViewAdd"
             android:layout_width="match_parent"
