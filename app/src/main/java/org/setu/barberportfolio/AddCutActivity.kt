@@ -4,8 +4,11 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.RemoteInput
+import android.app.DatePickerDialog
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import org.setu.barberportfolio.models.CutStyle
 import android.net.Uri
 import android.widget.ImageView
@@ -23,6 +26,8 @@ class AddCutActivity: BaseActivity() {
     private lateinit var locationText: TextView
     private var selectedLatitude: Double? = null
     private var selectedLongitude: Double? = null
+    private var selectedDate: Date = Date()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_cut)
@@ -68,6 +73,22 @@ class AddCutActivity: BaseActivity() {
             mapPicker.launch(intent)
         }
 
+        findViewById<Button>(R.id.dateButton).setOnClickListener {
+            val cal = Calendar.getInstance().apply { time = selectedDate }
+            DatePickerDialog(
+                this,
+                { _, year, month, day ->
+                    val picked = Calendar.getInstance()
+                    picked.set(year, month, day)
+                    selectedDate = picked.time
+                    showDate()
+                },
+                cal.get(Calendar.YEAR),
+                cal.get(Calendar.MONTH),
+                cal.get(Calendar.DAY_OF_MONTH)
+            ).show()
+        }
+
 
 
         editingId = intent.getLongExtra("cutId", -1L).takeIf { it != -1L }
@@ -77,6 +98,7 @@ class AddCutActivity: BaseActivity() {
             if (cut != null) {
                 styleName.setText(cut.styleName)
                 notes.setText(cut.notes)
+                selectedDate = cut.date
                 //restoring photo
                 selectedImageUri = cut.imageUri?.let { Uri.parse(it) }
                 //restoring location
@@ -101,8 +123,10 @@ class AddCutActivity: BaseActivity() {
             if (savedInstanceState.containsKey("longitude")) {
                 selectedLongitude = savedInstanceState.getDouble("longitude")
             }
+            selectedDate = Date(savedInstanceState.getLong("date", selectedDate.time))
             showLocation()
         }
+        showDate()
 
         findViewById<Button>(R.id.saveButton).setOnClickListener {savecut()}
         findViewById<Button>(R.id.cancelButton).setOnClickListener {finish()}
@@ -114,6 +138,12 @@ class AddCutActivity: BaseActivity() {
         outState.putString("imageUri", selectedImageUri?.toString())
         selectedLatitude?.let { outState.putDouble("latitude", it) }
         selectedLongitude?.let { outState.putDouble("longitude", it) }
+        outState.putLong("date", selectedDate.time)
+    }
+
+    private fun showDate() {
+        val format = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+        findViewById<Button>(R.id.dateButton).text = format.format(selectedDate)
     }
     private fun showLocation() {
         val lat = selectedLatitude
@@ -134,10 +164,10 @@ class AddCutActivity: BaseActivity() {
 
         if (styleNameText.isNotEmpty()) {
             if (editingId == null) {
-                AppData.cutStyle.create(CutStyle(styleName = styleNameText, notes = notesText, imageUri = selectedImageUri?.toString(), latitude = selectedLatitude, longitude = selectedLongitude))
+                AppData.cutStyle.create(CutStyle(styleName = styleNameText, notes = notesText, date = selectedDate, imageUri = selectedImageUri?.toString(), latitude = selectedLatitude, longitude = selectedLongitude))
             } else {
                 Timber.d("Updating cut id=$editingId: ${styleNameText}")
-                AppData.cutStyle.update(CutStyle(id = editingId!!, styleName = styleNameText, notes = notesText, imageUri = selectedImageUri?.toString(), latitude = selectedLatitude, longitude = selectedLongitude))
+                AppData.cutStyle.update(CutStyle(id = editingId!!, styleName = styleNameText, notes = notesText, date = selectedDate, imageUri = selectedImageUri?.toString(), latitude = selectedLatitude, longitude = selectedLongitude))
             }
             finish()
         } else {
