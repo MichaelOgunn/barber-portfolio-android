@@ -15,6 +15,7 @@ import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import timber.log.Timber
 import android.content.Intent
+import android.view.View
 import kotlin.jvm.java
 
 class AddCutActivity: BaseActivity() {
@@ -68,12 +69,12 @@ class AddCutActivity: BaseActivity() {
                 }
             }
 
-        findViewById<Button>(R.id.buttonLoc).setOnClickListener {
+        findViewById<View>(R.id.buttonLoc).setOnClickListener {
             val intent = Intent(this, MapPickerActivity::class.java)
             mapPicker.launch(intent)
         }
 
-        findViewById<Button>(R.id.dateButton).setOnClickListener {
+        findViewById<View>(R.id.dateButton).setOnClickListener {
             val cal = Calendar.getInstance().apply { time = selectedDate }
             DatePickerDialog(
                 this,
@@ -109,7 +110,7 @@ class AddCutActivity: BaseActivity() {
                     imagePreview.setImageURI(selectedImageUri)
                 }else{
                     imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
-            }
+                }
             }
         }
         if (savedInstanceState != null) {
@@ -143,7 +144,7 @@ class AddCutActivity: BaseActivity() {
 
     private fun showDate() {
         val format = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-        findViewById<Button>(R.id.dateButton).text = format.format(selectedDate)
+        findViewById<TextView>(R.id.dateText).text = format.format(selectedDate)
     }
     private fun showLocation() {
         val lat = selectedLatitude
