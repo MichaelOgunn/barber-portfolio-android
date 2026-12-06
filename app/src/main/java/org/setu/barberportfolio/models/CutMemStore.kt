@@ -40,5 +40,8 @@ class CutMemStore : CutStore {
             false
         }
     }
+    override fun deleteALl() {
+        cuts.clear()
+    }
 
 }
