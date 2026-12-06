@@ -16,4 +16,9 @@
         android:id="@+id/action_home"
         android:title="Home"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/action_logout"
+        android:title="Log out"
+        android:showAsAction="never" />
+
 </menu>
