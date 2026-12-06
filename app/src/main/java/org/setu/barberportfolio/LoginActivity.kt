@@ -39,6 +39,9 @@ class LoginActivity : AppCompatActivity() {
                     .putLong("userId", user.id)
                     .putString("email", user.email)
                     .apply()
+                Timber.d("Logged in user id=${user.id}")
+                AppData.openCuts(this, user.id)
+                prefs.edit()
                 startActivity(Intent(this, MainActivity::class.java))
                 finish()
             }
