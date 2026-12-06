@@ -2,7 +2,10 @@ package org.setu.barberportfolio
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.Button
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -97,6 +100,32 @@ class CutListActivity : BaseActivity() {
                 onCancelled()
             }
             .setOnCancelListener { onCancelled() }
+            .show()
+    }
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        super.onCreateOptionsMenu(menu)
+        menu.add(Menu.NONE, 1001, Menu.NONE, "Delete all")
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == 1001) {
+            confirmDeleteAll()
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun confirmDeleteAll() {
+        AlertDialog.Builder(this)
+            .setTitle("Delete all cuts?")
+            .setMessage("This removes every cut and cannot be undone.")
+            .setPositiveButton("Delete all") { _, _ ->
+                AppData.cutStyle.deleteALl()
+                adapter.updateCuts(AppData.cutStyle.findAll())
+                Toast.makeText(this, "All cuts deleted", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Cancel", null)
             .show()
     }
 

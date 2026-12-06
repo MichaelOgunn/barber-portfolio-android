@@ -61,4 +61,9 @@ class CutJSONStore(private val file: File) : CutStore {
         if (removed) save()
         return removed
     }
+    override fun deleteALl() {
+        cuts.clear()
+        lastId.set(0L)
+        save()
+    }
 }

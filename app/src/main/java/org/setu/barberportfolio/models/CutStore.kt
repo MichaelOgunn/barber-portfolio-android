@@ -6,4 +6,5 @@ interface CutStore {
     fun update(cut: CutStyle): Boolean
     fun delete(id: Long): Boolean
     fun findOne(id: Long): CutStyle?
+    fun deleteALl()
 }
